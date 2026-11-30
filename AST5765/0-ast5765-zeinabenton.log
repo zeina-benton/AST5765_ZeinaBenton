@@ -3706,3 +3706,108 @@ plt.savefig("galaxy_sky_subtracted_spectrum.png", dpi=300)
 plt.show()
 
 ****OUT: Tue Nov 24 14:35:40 EST 2026
+
+
+*****IN:  Sun Nov 29 13:44:18 est 2026
+! Continuing final project *
+
+11)
+print("Problem 11")
+# NeAr lamp spectrum associated with UGC 9039 already bias and flat corrected as lamp_corrected.
+
+#  Divide the corrected lamp image into the same 5-row stripes.
+lamp_n_columns = lamp_corrected.shape[1]
+lamp_stripes = lamp_corrected[stripe_start:stripe_stop, :].reshape(
+    n_stripes, stripe_height, lamp_n_columns
+)
+
+# Take median of the five stripes
+lamp_reduced = np.median(lamp_stripes, axis=1)
+
+plt.figure()
+plt.imshow(lamp_reduced, origin="lower", aspect="auto", cmap="gray")
+plt.axhline(reference_row, color="orange", linestyle="--", # Compare each lamp stripe to the lamp stripe at the galaxy center
+            label="Galaxy center stripe")
+plt.xlabel("Wavelength pixel")
+plt.ylabel("Stripe index")
+plt.title("NeAr lamp spectra by stripe")
+plt.colorbar(label="Median lamp signal")
+plt.savefig("lamp_reduced_spectra.png", dpi=300)
+plt.legend()
+plt.show()
+
+# Plot the lamp spectrum from the stripe at the galaxy center.
+lamp_reference_spectrum = lamp_reduced[reference_row, :]
+plt.figure()
+plt.plot(lamp_reference_spectrum)
+plt.xlabel("Wavelength pixel")
+plt.ylabel("Median lamp signal")
+plt.savefig("lamp_reference_spectrum.png", dpi=300)
+plt.title(f"NeAr lamp spectrum at galaxy center stripe {reference_row}")
+plt.show()
+
+12)
+
+print("Problem 12")
+lamp_reference_spectrum = lamp_reduced[reference_row] # Extract the 1Dlamp spectrum at the galaxy center stripe
+
+# Use interp_xcorr to measure the shift of each stripe's lamp spectrum relative to the reference stripe.
+lamp_shifts = np.empty(n_stripes)
+for row in range(n_stripes):
+    lamp_shifts[row] = interp_xcorr(
+        lamp_reduced[row],
+        lamp_reference_spectrum,
+        max_lag=10.0, # Lags from −10 to +10 pixels.
+    )
+
+stripe_indices = np.arange(n_stripes)
+
+plt.figure()
+plt.plot(stripe_indices, lamp_shifts, "o-")
+plt.axhline(0, color="gray", linestyle="--")
+plt.xlabel("Stripe index")
+plt.ylabel("Shift relative to reference (pixels)")
+plt.savefig("lamp_shifts.png", dpi=300)
+plt.title("Intrinsic shifts measured from the NeAr lamp")
+plt.show()
+
+# Calculate shifts for galaxy spectra using the same reference stripe.
+
+# Subtract the same sky spectrum from every galaxy stripe.
+galaxy_sky_reduced = galaxy_reduced - sky_spectrum
+galaxy_reference = galaxy_sky_reduced[reference_row]
+
+# Use interp_xcorr to measure the shift of each stripe's galaxy spectrum relative to the reference stripe.
+galaxy_shifts = np.empty(n_stripes)
+for row in range(n_stripes):
+    galaxy_shifts[row] = interp_xcorr(
+        galaxy_sky_reduced[row],
+        galaxy_reference,
+        max_lag=10.0,
+    )
+
+
+plt.figure()
+plt.plot(stripe_indices, galaxy_shifts, "o-", label="Galaxy shifts")
+plt.plot(stripe_indices, lamp_shifts, "--", label="Intrinsic lamp shifts")
+plt.axhline(0, color="gray", linestyle=":")
+plt.axvline(reference_row, color="gray", linestyle="--", label="Reference stripe")
+plt.xlabel("Stripe index")
+plt.ylabel("Shift relative to reference (original pixels)")
+plt.savefig("galaxy_lamp_shifts.png", dpi=300)
+plt.title("UGC 9039 shifts after initial sky subtraction")
+plt.legend()
+plt.show()
+
+"""
+The galaxy shifts differ from the smooth, smile-shaped
+ instrumental shifts measured from the NeAr lamp. They 
+ changed from negative to positive across the reference stripe, 
+resembling the expected Doppler S-curve. Several measurements 
+approached the lower cross-correlation search limit of −10 pixels, 
+so their exact values are uncertain.
+"""
+
+Pausing now.
+
+*****OUT: Sun Nov 29 19:19:43 EST 2026
