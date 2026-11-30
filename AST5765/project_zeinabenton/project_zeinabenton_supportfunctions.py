@@ -162,3 +162,36 @@ def interp_xcorr(spectrum, reference, oversample=10, max_lag=None,
     print(f"Warning: Gaussian fit could not refine the peak. "
           f"Using the grid shift of {grid_shift:+.4f} pixels.")
     return float(grid_shift)
+
+def lamp_peak_model(x, baseline, width, center, height):
+    """Evaluate a Gaussian emission line on a constant background.
+
+    Parameters
+    ----------
+    x : ndarray
+        Detector pixel positions where the model is evaluated.
+    baseline : float
+        Constant background signal underneath the emission line.
+    width : float
+        Standard deviation (sigma) of the Gaussian, in pixels.
+    center : float
+        Detector pixel position of the line center. It can be fractional.
+    height : float
+        Peak signal above the baseline, in the same units as the lamp data.
+
+    Returns
+    -------
+    ndarray
+        Modeled lamp signal at each position in x, with the same shape as x.
+
+    Examples
+    --------
+    Evaluate a line centered at pixel 100 with a background of 10 and
+    a peak height of 50 above that background.
+
+    >>> pixels = np.array([99.0, 100.0, 101.0])
+    >>> lamp_peak_model(pixels, baseline=10.0, width=1.0,
+    ...                 center=100.0, height=50.0).round(2)
+    array([40.33, 60.  , 40.33])
+    """
+    return baseline + g.gaussian(x, width=width, center=center, height=height)
