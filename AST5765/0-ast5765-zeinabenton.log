@@ -4001,3 +4001,90 @@ Team (2024). NIST Atomic Spectra Database (ver. 5.12),
 # 'near_atlas_plot.png is the NeAr line atlas generated 
 
 17)
+print("Problem 17")
+
+# Plot the NeAr line atlas with the measured lamp spectrum for the stripe at the galaxy center.
+left_guess = 6506.0
+right_guess = 7178.0
+
+approx_wavelength = np.linspace( # Gives each pixel in your measured lamp spectrum a guessed wavelength.
+    left_guess, right_guess, lamp_reference_spectrum.size
+)
+
+plt.figure(figsize=(12, 4))
+plt.plot(approx_wavelength, lamp_reference_spectrum, color="black")
+plt.xlabel("Approximate air wavelength (Å)")
+plt.ylabel("Median lamp signal")
+plt.title("Measured NeAr lamp spectrum on an approximate wavelength axis")
+plt.grid(alpha=0.25)
+plt.tight_layout()
+plt.show()
+
+
+from scipy.optimize import curve_fit
+from project_zeinabenton_supportfunctions import lamp_peak_model
+
+# Exact observed air wavelengths from NIST line list.
+atlas_wavelengths = [6532.8824, 7173.9380]
+peak_centers = []
+
+fig, axes = plt.subplots(1, 2, figsize=(10, 4))
+for ax, wavelength in zip(axes, atlas_wavelengths):
+
+    # Find the measured peak within 3 Å of the atlas line on your adjusted axis.
+    nearby = np.flatnonzero(np.abs(approx_wavelength - wavelength) <= 3.0) # Finds the detector pixel indices whose approximate wavelengths are within 3 Å.
+    peak_pixel = nearby[np.argmax(lamp_reference_spectrum[nearby])] # Picks the brightest pixel in that region
+
+    # Take the peak and up to four detector pixels on each side.
+    start = max(0, peak_pixel - 4) # 4 is a try based on how narrow the plot looks.
+    stop = min(lamp_pixels.size, peak_pixel + 5)
+    x_fit = lamp_pixels[start:stop]
+    y_fit = lamp_reference_spectrum[start:stop]
+
+    baseline_guess = np.median([y_fit[0], y_fit[-1]]) # Signal values at the first and last pixels of the fit window.
+    height_guess = lamp_reference_spectrum[peak_pixel] - baseline_guess
+
+    params, _ = curve_fit(
+        lamp_peak_model,
+        x_fit,
+        y_fit,
+        p0=(baseline_guess, 1.0, peak_pixel, height_guess),
+        bounds=(
+            (-np.inf, 0.1, x_fit[0], 0.0),
+            (np.inf, np.inf, x_fit[-1], np.inf),
+        ),
+    )
+
+    center = params[2]
+    peak_centers.append(center)
+    print(f"Ne I {wavelength:.4f} Å: fitted center = {center:.4f} pixels")
+
+    x_dense = np.linspace(x_fit[0], x_fit[-1], 200) # Creates 200 evenly spaced x-coordinates between the first and last detector pixels in the fit window.
+    ax.plot(x_fit, y_fit, "o", label="Measured lamp")
+    ax.plot(x_dense, lamp_peak_model(x_dense, *params), label="Gaussian fit")
+    ax.axvline(center, color="gray", linestyle="--")
+    ax.set_title(f"Ne I {wavelength:.4f} Å")
+    ax.set_xlabel("Detector pixel")
+    ax.set_ylabel("Lamp signal")
+    ax.legend()
+
+delta_wavelength = atlas_wavelengths[1] - atlas_wavelengths[0]
+delta_pixels = peak_centers[1] - peak_centers[0]
+dispersion = delta_wavelength / delta_pixels
+
+print(f"Wavelength separation: {delta_wavelength:.4f} Å")
+print(f"Pixel separation: {delta_pixels:.4f} pixels")
+print(f"Dispersion: {dispersion:.6f} Å/pix")
+plt.savefig("lamp_peak_model_dispersion.png", dpi=200, bbox_inches="tight")
+fig.tight_layout()
+plt.show()
+
+"""
+Output:
+Ne I 6532.8824 Å: fitted center = 40.0029 pixels
+Ne I 7173.9380 Å: fitted center = 1017.6302 pixels
+Wavelength separation: 641.0556 Å
+Pixel separation: 977.6273 pixels
+Dispersion: 0.655726 Å/pix # Positive sign means wavelength increases toward the right
+
+"""
