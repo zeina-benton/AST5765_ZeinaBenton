@@ -3811,3 +3811,193 @@ so their exact values are uncertain.
 Pausing now.
 
 *****OUT: Sun Nov 29 19:19:43 EST 2026
+
+*****IN:  Mon Nov 30 09:44:37 EST 2026
+! Continuing final project *
+
+13)
+print("Problem 13")
+
+# Recall galaxy_reduced, the median of the spectrum stripes
+
+stripe_first_rows = stripe_start + stripe_indices * stripe_height # Find lamp stripe limits within the original image limits
+stripe_last_rows = stripe_first_rows + stripe_height - 1
+
+sky_stripes = (stripe_first_rows >= sky_low) & (stripe_last_rows <= sky_high) # The limits called from galaxy spectra earlier
+
+background_shift = np.mean(lamp_shifts[sky_stripes])  # Average shifts
+
+print("Lamp stripes used for background:", stripe_indices[sky_stripes])
+print(f"Average background shift: {background_shift:+.4f} pixels") # Still need to move or subtract the sky.
+
+"""
+Output:
+Lamp stripes used for background: [44 45 46]
+Average background shift: +0.3721 pixels
+"""
+
+sky_shifts = lamp_shifts - background_shift # Shift differences for each galaxy stripe
+
+# Shift sky spectrum and subtract to remove the background from each galaxy stripe.
+wavelength_pixels = np.arange(galaxy_reduced.shape[1], dtype=float) # Makes the horizontal pixel coordinates for one spectrum
+galaxy_sky_aligned = galaxy_reduced.copy() # Reduce changes to original data.
+
+for row in range(n_stripes): # Loop through each stripe and shift the sky spectrum to match the measured shift for that stripe.
+    shifted_sky = splinterp(
+        wavelength_pixels - sky_shifts[row],
+        wavelength_pixels,
+        sky_spectrum,
+    )
+    galaxy_sky_aligned[row] -= shifted_sky
+
+# Use the same brightness scale in both panels.
+vmin, vmax = np.nanpercentile(galaxy_sky_aligned, [5, 99])
+
+# Plot the two sky-subtracted images side by side for comparison.
+fig, axes = plt.subplots(2, 1, sharex=True)
+axes[0].imshow(
+    galaxy_sky_reduced, origin="lower", aspect="auto",
+    cmap="gray", vmin=vmin, vmax=vmax,
+)
+axes[0].set_title("Initial sky subtraction")
+axes[0].set_ylabel("Stripe index")
+
+axes[1].imshow(
+    galaxy_sky_aligned, origin="lower", aspect="auto",
+    cmap="gray", vmin=vmin, vmax=vmax,
+)
+axes[1].set_title("Sky subtraction after aligning each stripe")
+axes[1].set_ylabel("Stripe index")
+axes[1].set_xlabel("Wavelength pixel")
+
+plt.tight_layout()
+plt.savefig("galaxy_sky_subtraction_comparison.png", dpi=300)
+plt.show()
+
+# Print value of a single pixel in the sky-subtracted galaxy image after alignment.
+detector_y = 150
+detector_x = 150
+stripe_at_y = (detector_y - stripe_start) // stripe_height
+
+sky_at_pixel = splinterp(
+    np.array([detector_x - sky_shifts[stripe_at_y]]),
+    wavelength_pixels,
+    sky_spectrum,
+)[0]
+corrected_pixel = galaxy_corrected[detector_y, detector_x] - sky_at_pixel
+print("Sky-subtracted galaxy pixel [150, 150]:", corrected_pixel)
+"""
+Output:
+Sky-subtracted galaxy pixel [150, 150]: 27.92993305760097
+"""
+
+14)
+print("Problem 14")
+# Recall variable galaxy_sky_aligned that is a copy of galaxy_reduced (the median of galaxy stripes)
+galaxy_reference = galaxy_sky_aligned[reference_row]
+max_doppler_lag = 20.0 # Tells interp_xcorr to search for the best match between −20 and +20 original pixels.
+
+measured_shifts = np.empty(n_stripes)
+for row in range(n_stripes): # Loop through each stripe and measure the Doppler shift relative to the reference stripe.
+    measured_shifts[row] = interp_xcorr(
+        galaxy_sky_aligned[row],
+        galaxy_reference,
+        max_lag=max_doppler_lag,
+    )
+
+# The galaxy lines themselves still carry the instrumental shift, so subtract the lamp shift measured relative to the center stripe.
+doppler_shifts = measured_shifts - (lamp_shifts - lamp_shifts[reference_row])
+stripe_indices = np.arange(n_stripes)
+
+# Plot the Doppler shifts for each stripe relative to the reference stripe.
+plt.figure()
+plt.plot(stripe_indices, doppler_shifts, "o-")
+plt.axhline(0, color="gray", linestyle=":")
+plt.axvline(reference_row, color="gray", linestyle="--")
+plt.xlabel("Stripe index")
+plt.ylabel("Doppler shift (original pixels)")
+plt.savefig("galaxy_doppler_shifts.png", dpi=300)
+plt.title("UGC 9039 Doppler shifts before trimming")
+plt.show()
+
+# Trim the Doppler shifts to keep only those that are within the galaxy and not at the search limit.
+stripe_center_rows = stripe_start + stripe_indices * stripe_height + stripe_height // 2
+within_galaxy = (stripe_center_rows >= galaxy_lower) & ( # Stay within galaxy_lower and galaxy_upper to avoid edge effects and unreliable measurements.
+    stripe_center_rows <= galaxy_upper
+)
+at_search_limit = np.isclose(np.abs(measured_shifts), max_doppler_lag) # np.isclosehecks whether each magnitude is equal to 20.0 within a small rounding tolerance.
+good = within_galaxy & ~at_search_limit & np.isfinite(doppler_shifts)
+
+# Clip edge, line above didn't catch the last stripe.
+good &= stripe_indices <= 39
+
+good_stripes = stripe_indices[good] # Fit into mask 'good'
+good_detector_rows = stripe_center_rows[good]
+good_shifts = doppler_shifts[good]
+print("Retained stripe indices:", good_stripes)
+"""
+Output:
+Retained stripe indices: [ 8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31
+ 32 33 34 35 36 37 38 39 40 41 42]
+"""
+
+# Plot the Doppler shifts for the retained stripes only "clipped".
+plt.figure()
+plt.plot(good_stripes, good_shifts, "o-")
+plt.axhline(0, color="gray", linestyle=":")
+plt.axvline(reference_row, color="gray", linestyle="--")
+plt.xlabel("Stripe index")
+plt.ylabel("Doppler shift (original pixels)")
+plt.title("UGC 9039 Doppler shifts in the galaxy region")
+plt.savefig("galaxy_doppler_shifts_clipped.png", dpi=300)
+plt.show()
+
+15)
+print("Problem 15")
+# I already applied the lamp correction earlier in 'dopper_shifts'.
+# Good_shifts are already corrected.
+
+# Problem 15 is repetitive but plotting comparisons here:
+plt.figure()
+plt.plot(good_stripes, measured_shifts[good], "o-", label="Before lamp correction") # Good_shifts are already corrected earlier, the masked 'good' stripes.
+plt.plot(good_stripes, good_shifts, "s--", label="After lamp correction")
+plt.axhline(0, color="gray", linestyle=":")
+plt.axvline(reference_row, color="gray", linestyle="--")
+plt.xlabel("Stripe index")
+plt.ylabel("Shift relative to galaxy center (original pixels)")
+plt.title("UGC 9039 shifts before and after instrumental correction")
+plt.savefig("galaxy_shifts_comparison.png", dpi=300)
+plt.legend()
+plt.show()
+
+16)
+print("Problem 16")
+
+# Plot the lamp reference spectrum for the stripe at the galaxy center.
+lamp_pixels = np.arange(lamp_reference_spectrum.size)
+fig, ax = plt.subplots(figsize=(12, 4))
+ax.plot(lamp_pixels, lamp_reference_spectrum, color="black", linewidth=1) # Reference the lamp stripe at the same detector position.
+ax.set_xlabel("Spectral pixel (x)")
+ax.set_ylabel("Median lamp signal")
+ax.set_title(f"Measured NeAr lamp spectrum — reference stripe {reference_row}")
+ax.grid(alpha=0.25)
+fig.tight_layout()
+fig.savefig("lamp_reference_pixels.png", dpi=200, bbox_inches="tight")
+plt.show()
+
+
+# NIST Atomic Spectra Database Lines Data https://pml.nist.gov/cgi-bin/ASD/lines1.pl?spectra=Ne+I%3B+Ar+I&output_type=0&low_w=&upp_w=&unit=1&submit=Retrieve+Data&de=0&plot_out=0&I_scale_type=1&format=0&line_out=0&en_unit=0&output=0&bibrefs=1&page_size=15&show_obs_wl=1&show_calc_wl=1&unc_out=1&order_out=0&max_low_enrg=&show_av=2&max_upp_enrg=&tsb_value=0&min_str=&A_out=0&intens_out=on&max_str=&allowed_out=1&forbid_out=1&min_accur=&min_intens=&conf_out=on&term_out=on&enrg_out=on&J_out=on
+# Generate a NeAr line atlas: Ne I; Ar I
+"""
+Citation bibtex:
+
+Kramida, A., Ralchenko, Yu., Reader, J., and NIST ASD 
+Team (2024). NIST Atomic Spectra Database (ver. 5.12), 
+[Online]. Available: https://physics.nist.gov/asd [2026,
+ November 30]. National Institute of Standards and Technology, 
+ Gaithersburg, MD. DOI: https://doi.org/10.18434/T4W30F
+
+"""
+# 'near_atlas_plot.png is the NeAr line atlas generated 
+
+17)
