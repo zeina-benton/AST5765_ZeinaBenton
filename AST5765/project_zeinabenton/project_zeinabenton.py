@@ -239,6 +239,7 @@ Upper galaxy row: 235
 Galaxy center y-index: 139
 
 """
+
 # %%
 print("Problem 9")
 
@@ -557,7 +558,7 @@ good &= stripe_indices <= 39
 
 good_stripes = stripe_indices[good] # Fit into mask 'good'
 good_detector_rows = stripe_center_rows[good]
-good_shifts = doppler_shifts[good]
+good_shifts = doppler_shifts[good] # Pixel difference
 print("Retained stripe indices:", good_stripes)
 """
 Output:
@@ -695,7 +696,7 @@ for ax, wavelength in zip(axes, atlas_wavelengths):
 
 delta_wavelength = atlas_wavelengths[1] - atlas_wavelengths[0]
 delta_pixels = peak_centers[1] - peak_centers[0]
-dispersion = delta_wavelength / delta_pixels
+dispersion = delta_wavelength / delta_pixels # Angstrom / pixel
 
 print(f"Wavelength separation: {delta_wavelength:.4f} Å")
 print(f"Pixel separation: {delta_pixels:.4f} pixels")
@@ -712,6 +713,651 @@ Wavelength separation: 641.0556 Å
 Pixel separation: 977.6273 pixels
 Dispersion: 0.655726 Å/pix # Positive sign means wavelength increases toward the right
 
+"""
+
+# %%
+
+print("Problem 18")
+#Calculate velocity, aka radial velocity
+
+# Measured Doppler shifts in pixels for the retained stripes
+
+# Recall doppler_shifts, Q asks to check first galaxy center is 0.
+center_shift = doppler_shifts[reference_row]
+print(f"Galaxy-center shift: {center_shift:+.6f} pixels")
+
+"""
+Output:
+Galaxy-center shift: +0.000000 pixels
+"""
+
+# Convert spectral pixel positions to wavelengths using the lamp calibration.
+galaxy_pixels = np.arange(galaxy_sky_aligned.shape[1]) # galaxy_sky_aligned is the copy of  median of the five rows at each wavelength pixel, after sky subtraction and alignment.
+
+galaxy_wavelengths = (
+    atlas_wavelengths[0] # The first Ne I line in the NIST atlas, used as a reference point for the wavelength calibration.
+    + (galaxy_pixels - peak_centers[0]) * dispersion # The difference in pixel position from the first Ne I line, multiplied by the dispersion, gives the wavelength offset for each pixel.
+)
+
+# Plot the galaxy-center spectrum to locate the reference feature.
+plt.figure(figsize=(12, 4))
+plt.plot(
+    galaxy_wavelengths,
+    galaxy_sky_aligned[reference_row],
+    color="black"
+)
+plt.xlabel("Calibrated wavelength (Å)")
+plt.ylabel("Galaxy signal")
+plt.title("UGC 9039 galaxy-center spectrum")
+plt.grid(alpha=0.3)
+plt.tight_layout()
+plt.show()
+
+# From plot above:
+reference_wavelength = 6783
+
+# Convert pixel shifts to angstroms
+wavelength_shifts = good_shifts * dispersion # good_shifts are the Doppler shifts in pixels for the stripes.
+
+# Calculate velocities relative to the galaxy center.
+c = 299792.458  # km/s
+v = c * wavelength_shifts / reference_wavelength
+
+plt.figure()
+plt.plot(good_stripes, v, "o-")
+plt.axhline(0, color="gray", linestyle=":")
+plt.axvline(
+    reference_row,
+    color="gray",
+    linestyle="--",
+    label="Galaxy center"
+)
+plt.xlabel("Stripe index")
+plt.ylabel("Velocity relative to galaxy center (km/s)")
+plt.title("UGC 9039 radial velocities")
+plt.legend()
+plt.tight_layout()
+plt.savefig("galaxy_radial_velocities.png", dpi=300)
+plt.show()
+
+
+
+# %%
+print("Problem 19")
+
+# Calculate velocity residuals relative to a linear fit across the galaxy.
+
+# Center the stripe coordinates at the galaxy center.
+stripe_positions = good_stripes - reference_row # Need to center the stripe indices around the reference row for fitting.
+coefficients = np.polyfit(stripe_positions, v, deg=3) # Polynomial fit of degree 3.
+fitted_velocities = np.polyval(coefficients, stripe_positions)
+
+# Residual = measured velocity minus fitted velocity.
+residuals = v - fitted_velocities
+
+residual_std = np.std(residuals, ddof=1)
+print(f"Velocity uncertainty: {residual_std:.2f} km/s")
+"""
+Output:
+Problem 19
+Velocity uncertainty: 35.18 km/s
+"""
+
+# Plot the velocities and polynomial fit
+smooth_positions = np.linspace(
+    stripe_positions.min(), stripe_positions.max(), 300
+)
+smooth_velocities = np.polyval(coefficients, smooth_positions)
+
+plt.figure()
+plt.plot(good_stripes, v, "o", label="Measured velocities")
+plt.plot(
+    smooth_positions + reference_row,
+    smooth_velocities,
+    label="Cubic fit"
+)
+plt.axhline(0, color="gray", linestyle=":")
+plt.axvline(reference_row, color="gray", linestyle="--")
+plt.xlabel("Stripe index")
+plt.ylabel("Velocity relative to galaxy center (km/s)")
+plt.title("UGC 9039 polynomial velocity fit")
+plt.legend()
+plt.tight_layout()
+plt.savefig("galaxy_velocity_fit.png", dpi=300)
+plt.show()
+
+# Plot the residuals
+plt.figure()
+plt.plot(good_stripes, residuals, "o")
+plt.axhline(0, color="gray", linestyle=":")
+plt.axvline(
+    reference_row, color="gray", linestyle="--",
+    label="Galaxy center"
+)
+plt.xlabel("Stripe index")
+plt.ylabel("Velocity residuals (km/s)")
+plt.title("UGC 9039 radial velocity residuals")
+plt.legend()
+plt.tight_layout()
+plt.savefig("galaxy_velocity_residuals.png", dpi=300)
+plt.show()
+
+
+# %%
+print("Problem 20")
+
+# Calculate distance using Hubble's law: distance = velocity / H0.
+recession_velocity = 10100  # km/s
+H0 = 67  # km/s/Mpc
+
+distance = recession_velocity / H0
+print(f"Distance to UGC 9039: {distance:.2f} Mpc")
+
+"""
+Output:
+Problem 20
+Distance to UGC 9039: 150.75 Mpc
+"""
+
+# %%
+print("Problem 21")
+
+galaxy_header = fits.getheader("galaxy/data/bs397n.fits")
+for card in galaxy_header.cards: # card is a tuple of (keyword, value, comment).
+    print(card)
+
+"""
+CCDSCALE=                0.468   
+"""
+spatial_scale = 0.468  # arcseconds per pixel
+
+# Converting distance Mpc to kpc.
+distance_kpc = distance * 1000
+
+# Small-angle approximation: physical distance = distance * angle in radians. (Google)
+kpc_per_pixel = distance_kpc * spatial_scale / 206265
+
+# Recall galaxy_y, the row index of the galaxy center in the original image.
+# Original detector-row offsets for spectra with good Doppler shifts.
+pixel_offsets = good_detector_rows - galaxy_y
+
+radial_distances = pixel_offsets * kpc_per_pixel # Convert pixel offsets to physical distances in kpc.
+
+# Propagate the specified 0.5-pixel position uncertainty.
+pixel_uncertainty = 0.5
+radius_uncertainties = np.full( # np.full creates an array of the same shape as radial_distances, filled with the value pixel_uncertainty * kpc_per_pixel.
+    radial_distances.shape,
+    pixel_uncertainty * kpc_per_pixel,
+    dtype=float
+)
+
+print(f"Spatial scale: {spatial_scale:.3f} arcsec/pixel")
+print(f"Physical scale: {kpc_per_pixel:.3f} kpc/pixel")
+
+"""
+Output:
+Spatial scale: 0.468 arcsec/pixel
+Physical scale: 0.342 kpc/pixel
+
+"""
+
+for stripe, radius, uncertainty in zip( # zip combines the three arrays into tuples of (stripe, radius, uncertainty) for iteration.
+    good_stripes, radial_distances, radius_uncertainties
+):
+    print(
+        f"Stripe {stripe}: "
+        f"{radius:+.3f} ± {uncertainty:.3f} kpc"
+        
+    )
+
+"""
+Problem 21
+Stripe 8: -25.652 ± 0.171 kpc
+Stripe 9: -23.942 ± 0.171 kpc
+Stripe 10: -22.232 ± 0.171 kpc
+Stripe 11: -20.522 ± 0.171 kpc
+Stripe 12: -18.812 ± 0.171 kpc
+Stripe 13: -17.102 ± 0.171 kpc
+Stripe 14: -15.391 ± 0.171 kpc
+Stripe 15: -13.681 ± 0.171 kpc
+Stripe 16: -11.971 ± 0.171 kpc
+Stripe 17: -10.261 ± 0.171 kpc
+Stripe 18: -8.551 ± 0.171 kpc
+Stripe 19: -6.841 ± 0.171 kpc
+Stripe 20: -5.130 ± 0.171 kpc
+Stripe 21: -3.420 ± 0.171 kpc
+Stripe 22: -1.710 ± 0.171 kpc
+Stripe 23: +0.000 ± 0.171 kpc
+Stripe 24: +1.710 ± 0.171 kpc
+Stripe 25: +3.420 ± 0.171 kpc
+Stripe 26: +5.130 ± 0.171 kpc
+Stripe 27: +6.841 ± 0.171 kpc
+Stripe 28: +8.551 ± 0.171 kpc
+Stripe 29: +10.261 ± 0.171 kpc
+Stripe 30: +11.971 ± 0.171 kpc
+Stripe 31: +13.681 ± 0.171 kpc
+Stripe 32: +15.391 ± 0.171 kpc
+Stripe 33: +17.102 ± 0.171 kpc
+Stripe 34: +18.812 ± 0.171 kpc
+Stripe 35: +20.522 ± 0.171 kpc
+Stripe 36: +22.232 ± 0.171 kpc
+Stripe 37: +23.942 ± 0.171 kpc
+Stripe 38: +25.652 ± 0.171 kpc
+Stripe 39: +27.363 ± 0.171 kpc
+"""
+
+# Radius is the positive distance from the galaxy center.
+radii = np.abs(radial_distances)
+
+# Chat GPT prompt: How to zoom in and show the uncertainty of a single point in matplotlib?
+fig, axes = plt.subplots(1, 2, figsize=(12, 5))
+axes[0].errorbar(
+    good_stripes, radii,
+    yerr=radius_uncertainties,
+    fmt="o", markersize=2,
+    ecolor="black", elinewidth=1.5,
+    capsize=4, capthick=1.5
+)
+axes[0].axvline(
+    reference_row, color="gray", linestyle="--",
+    label="Galaxy center"
+)
+axes[0].set_xlabel("Stripe index")
+axes[0].set_ylabel("Projected radius (kpc)")
+axes[0].set_title("All spectrum centers")
+axes[0].legend()
+
+# Zoom in on one spectrum to show its actual uncertainty.
+zoom_index = np.flatnonzero(good_stripes == reference_row + 1)[0]
+
+axes[1].errorbar(
+    [good_stripes[zoom_index]], [radii[zoom_index]],
+    yerr=[radius_uncertainties[zoom_index]],
+    fmt="o", markersize=3,
+    ecolor="black", elinewidth=1.5,
+    capsize=6, capthick=1.5
+)
+axes[1].set_xlim(
+    good_stripes[zoom_index] - 0.5,
+    good_stripes[zoom_index] + 0.5
+)
+axes[1].set_ylim(
+    radii[zoom_index] - 0.6,
+    radii[zoom_index] + 0.6
+)
+axes[1].set_xticks([good_stripes[zoom_index]])
+axes[1].set_xlabel("Stripe index")
+axes[1].set_ylabel("Projected radius (kpc)")
+axes[1].set_title(
+    f"Zoom: uncertainty ±{radius_uncertainties[zoom_index]:.3f} kpc"
+)
+
+fig.suptitle("UGC 9039 spatial positions")
+fig.tight_layout()
+fig.savefig("radial_galaxy_positions.png", dpi=300)
+plt.show()
+
+"""
+ Is this a reasonable scale for a spiral galaxy?
+
+The measured spectra extend 25.652 kpc on one side of the 
+center and 27.363 kpc on the other, spanning across approximately 
+53 kpc ( measured diameter along the slit ). This is a reasonable scale for a large spiral galaxy.
+
+"""
+
+# %%
+print("Problem 22")
+
+# Googled circular-orbit relation.
+G = 4.30091e-6 # kpc (km/s)^2 per solar mass
+radii = np.abs(radial_distances) # Positive radii for mass calculation
+enclosed_mass = v**2 * radii / G
+
+for stripe, radius, mass in zip(good_stripes, radii, enclosed_mass):
+    print(
+        f"Stripe {stripe}: radius = {radius:.3f} kpc, "
+        f"enclosed mass = {mass:.3e} solar masses"
+    )
+
+"""
+Problem 22
+Stripe 8: radius = 25.652 kpc, enclosed mass = 4.897e+11 solar masses
+Stripe 9: radius = 23.942 kpc, enclosed mass = 4.747e+11 solar masses
+Stripe 10: radius = 22.232 kpc, enclosed mass = 3.839e+11 solar masses
+Stripe 11: radius = 20.522 kpc, enclosed mass = 3.342e+11 solar masses
+Stripe 12: radius = 18.812 kpc, enclosed mass = 2.197e+11 solar masses
+Stripe 13: radius = 17.102 kpc, enclosed mass = 1.938e+11 solar masses
+Stripe 14: radius = 15.391 kpc, enclosed mass = 3.159e+11 solar masses
+Stripe 15: radius = 13.681 kpc, enclosed mass = 2.620e+11 solar masses
+Stripe 16: radius = 11.971 kpc, enclosed mass = 1.820e+11 solar masses
+Stripe 17: radius = 10.261 kpc, enclosed mass = 1.049e+11 solar masses
+Stripe 18: radius = 8.551 kpc, enclosed mass = 7.799e+10 solar masses
+Stripe 19: radius = 6.841 kpc, enclosed mass = 5.801e+10 solar masses
+Stripe 20: radius = 5.130 kpc, enclosed mass = 2.431e+10 solar masses
+Stripe 21: radius = 3.420 kpc, enclosed mass = 1.086e+10 solar masses
+Stripe 22: radius = 1.710 kpc, enclosed mass = 1.275e+09 solar masses
+Stripe 23: radius = 0.000 kpc, enclosed mass = 0.000e+00 solar masses
+Stripe 24: radius = 1.710 kpc, enclosed mass = 3.485e+08 solar masses
+Stripe 25: radius = 3.420 kpc, enclosed mass = 9.648e+09 solar masses
+Stripe 26: radius = 5.130 kpc, enclosed mass = 2.736e+10 solar masses
+Stripe 27: radius = 6.841 kpc, enclosed mass = 5.444e+10 solar masses
+Stripe 28: radius = 8.551 kpc, enclosed mass = 1.030e+11 solar masses
+Stripe 29: radius = 10.261 kpc, enclosed mass = 1.417e+11 solar masses
+Stripe 30: radius = 11.971 kpc, enclosed mass = 8.998e+10 solar masses
+Stripe 31: radius = 13.681 kpc, enclosed mass = 1.428e+11 solar masses
+Stripe 32: radius = 15.391 kpc, enclosed mass = 1.946e+11 solar masses
+Stripe 33: radius = 17.102 kpc, enclosed mass = 2.428e+11 solar masses
+Stripe 34: radius = 18.812 kpc, enclosed mass = 2.701e+11 solar masses
+Stripe 35: radius = 20.522 kpc, enclosed mass = 3.156e+11 solar masses
+Stripe 36: radius = 22.232 kpc, enclosed mass = 3.406e+11 solar masses
+Stripe 37: radius = 23.942 kpc, enclosed mass = 4.118e+11 solar masses
+Stripe 38: radius = 25.652 kpc, enclosed mass = 4.063e+11 solar masses
+Stripe 39: radius = 27.363 kpc, enclosed mass = 4.178e+11 solar masses
+"""
+
+# Separate spectra by their original location on the detector.
+side_1 = good_detector_rows <= galaxy_y # Include the center in both plots.
+side_2 = good_detector_rows >= galaxy_y
+
+# 2 sides because the galaxy is symmetric, the enclosed mass is plotted for each side separately.
+for mask, side_name, filename in [
+    (side_1, "Side 1: below the center row", "galaxy_mass_side1.png"), # Below references the detector row of the galaxy center, which is the bottom of the image.
+    (side_2, "Side 2: above the center row", "galaxy_mass_side2.png"), # Above references the detector row of the galaxy center, which is the top of the image.
+]:
+    order = np.argsort(radii[mask]) # order the radii for plotting, so that the points are connected in increasing radius.
+
+    plt.figure()
+    plt.plot(
+        radii[mask][order], # Puts them in order of increasing radius for plotting.
+        enclosed_mass[mask][order] / 1e11, 
+        "o-"
+    )
+    plt.xlabel("Projected radius (kpc)")
+    plt.ylabel("Enclosed mass (10¹¹ solar masses)")
+    plt.title(f"UGC 9039 — {side_name}")
+    plt.tight_layout()
+    plt.savefig(filename, dpi=300)
+    plt.show()
+
+"""
+The two sides give different enclosed-mass estimates, 
+with dips near 13 and 16 kpc. Both sides are plotted 
+separately using positive radii to preserve 
+these differences. The dips may reflect velocity uncertainties
+or departures from circular motion rather than actual 
+decreases in enclosed mass. It is important to note the different 
+sides from the center of the galaxy, as it can provide insights into the 
+galaxy's dynamics and potential asymmetries in its mass distribution.
+"""
+
+
+# %%
+print("Problem 23")
+
+# Recall the velocity uncertainty is 'residual_std'
+
+# Full propagation through M = v^2 * r / G.
+mass_uncertainties = np.sqrt( # Written on seperate paper deriations, attached later as png.
+    (2 * v * radii / G * residual_std)**2
+    + (v**2 / G * radius_uncertainties)**2
+)
+
+for stripe, radius, mass, uncertainty in zip( # Adding uncertainty to the mass estimates.
+    good_stripes, radii, enclosed_mass, mass_uncertainties
+):
+    print(
+        f"Stripe {stripe}: radius = {radius:.3f} kpc, "
+        f"mass = {mass:.3e} ± {uncertainty:.3e} solar masses"
+    )
+
+"""
+Problem 23
+Stripe 8: radius = 25.652 kpc, mass = 4.897e+11 ± 1.203e+11 solar masses
+Stripe 9: radius = 23.942 kpc, mass = 4.747e+11 ± 1.144e+11 solar masses
+Stripe 10: radius = 22.232 kpc, mass = 3.839e+11 ± 9.917e+10 solar masses
+Stripe 11: radius = 20.522 kpc, mass = 3.342e+11 ± 8.891e+10 solar masses
+Stripe 12: radius = 18.812 kpc, mass = 2.197e+11 ± 6.900e+10 solar masses
+Stripe 13: radius = 17.102 kpc, mass = 1.938e+11 ± 6.181e+10 solar masses
+Stripe 14: radius = 15.391 kpc, mass = 3.159e+11 ± 7.490e+10 solar masses
+Stripe 15: radius = 13.681 kpc, mass = 2.620e+11 ± 6.433e+10 solar masses
+Stripe 16: radius = 11.971 kpc, mass = 1.820e+11 ± 5.015e+10 solar masses
+Stripe 17: radius = 10.261 kpc, mass = 1.049e+11 ± 3.524e+10 solar masses
+Stripe 18: radius = 8.551 kpc, mass = 7.799e+10 ± 2.775e+10 solar masses
+Stripe 19: radius = 6.841 kpc, mass = 5.801e+10 ± 2.142e+10 solar masses
+Stripe 20: radius = 5.130 kpc, mass = 2.431e+10 ± 1.201e+10 solar masses
+Stripe 21: radius = 3.420 kpc, mass = 1.086e+10 ± 6.563e+09 solar masses
+Stripe 22: radius = 1.710 kpc, mass = 1.275e+09 ± 1.590e+09 solar masses
+Stripe 23: radius = 0.000 kpc, mass = 0.000e+00 ± 0.000e+00 solar masses
+Stripe 24: radius = 1.710 kpc, mass = 3.485e+08 ± 8.290e+08 solar masses
+Stripe 25: radius = 3.420 kpc, mass = 9.648e+09 ± 6.183e+09 solar masses
+Stripe 26: radius = 5.130 kpc, mass = 2.736e+10 ± 1.274e+10 solar masses
+Stripe 27: radius = 6.841 kpc, mass = 5.444e+10 ± 2.075e+10 solar masses
+Stripe 28: radius = 8.551 kpc, mass = 1.030e+11 ± 3.190e+10 solar masses
+Stripe 29: radius = 10.261 kpc, mass = 1.417e+11 ± 4.099e+10 solar masses
+Stripe 30: radius = 11.971 kpc, mass = 8.998e+10 ± 3.524e+10 solar masses
+Stripe 31: radius = 13.681 kpc, mass = 1.428e+11 ± 4.746e+10 solar masses
+Stripe 32: radius = 15.391 kpc, mass = 1.946e+11 ± 5.876e+10 solar masses
+Stripe 33: radius = 17.102 kpc, mass = 2.428e+11 ± 6.918e+10 solar masses
+Stripe 34: radius = 18.812 kpc, mass = 2.701e+11 ± 7.652e+10 solar masses
+Stripe 35: radius = 20.522 kpc, mass = 3.156e+11 ± 8.639e+10 solar masses
+Stripe 36: radius = 22.232 kpc, mass = 3.406e+11 ± 9.341e+10 solar masses
+Stripe 37: radius = 23.942 kpc, mass = 4.118e+11 ± 1.066e+11 solar masses
+Stripe 38: radius = 25.652 kpc, mass = 4.063e+11 ± 1.096e+11 solar masses
+Stripe 39: radius = 27.363 kpc, mass = 4.178e+11 ± 1.148e+11 solar masses
+"""
+
+# Overplot new information on the previous enclosed-mass plot, now with uncertainties.
+side_1 = good_detector_rows <= galaxy_y
+side_2 = good_detector_rows >= galaxy_y
+
+for mask, side_name, filename in [
+    (
+        side_1,
+        "Side 1: smaller detector rows",
+        "galaxy_mass_side1_with_uncertainties.png"
+    ),
+    (
+        side_2,
+        "Side 2: larger detector rows",
+        "galaxy_mass_side2_with_uncertainties.png"
+    ),
+]:
+    order = np.argsort(radii[mask])
+
+    side_radii = radii[mask][order]
+    side_mass = enclosed_mass[mask][order] / 1e11
+    side_uncertainty = mass_uncertainties[mask][order] / 1e11
+
+    plt.figure()
+
+    # Original enclosed-mass curve from Q22.
+    plt.plot(
+        side_radii, side_mass, "o-",
+        markersize=3, label="Enclosed mass"
+    )
+
+    plt.errorbar( # Error bars for the mass uncertainties, plotted on top of the enclosed-mass curve (new).
+        side_radii, side_mass,
+        yerr=side_uncertainty,
+        fmt="none",
+        ecolor="black",
+        elinewidth=1,
+        capsize=4,
+        label="Mass uncertainty"
+    )
+
+    plt.xlabel("Projected radius (kpc)")
+    plt.ylabel("Enclosed mass (10¹¹ solar masses)")
+    plt.title(f"UGC 9039 — {side_name}")
+    plt.legend()
+    plt.tight_layout()
+    plt.savefig(filename, dpi=300)
+    plt.show()
+
+
+# %%
+print("Problem 24")
+"""
+Googled about dark matter in relation to galactic enclosed mass.
+# I will focus on proving the existence of dark matter in UGC 9039 based 
+# on the contingency of enclosed mass always increasing with radius, 
+# which is a key indicator of dark matter presence. However, it has to
+# be compared to visible matter, which is the mass of stars and gas in the galaxy.
+"""
+# To start, light will be retrieved from sky-subtracted galaxy images, which is a proxy for the visible matter in the galaxy.
+stripe_light = np.median(galaxy_sky_aligned, axis=1)
+
+# Retain only the same spectra used for the velocity measurements earlier.
+good_light = stripe_light[good_stripes]
+
+print("Stripe | Radius (kpc) | Continuum signal")
+for stripe, radius, light in zip(good_stripes, radii, good_light):
+    print(f"{stripe:6d} | {radius:12.3f} | {light:16.3f}")
+
+"""
+Stripe | Radius (kpc) | Continuum signal
+     8 |       25.652 |            1.904
+     9 |       23.942 |            1.937
+    10 |       22.232 |            3.461
+    11 |       20.522 |            7.737
+    12 |       18.812 |            8.132
+    13 |       17.102 |            9.321
+    14 |       15.391 |           11.514
+    15 |       13.681 |           14.056
+    16 |       11.971 |           18.770
+    17 |       10.261 |           18.788
+    18 |        8.551 |           19.739
+    19 |        6.841 |           23.142
+    20 |        5.130 |           32.404
+    21 |        3.420 |           38.222
+    22 |        1.710 |           57.284
+    23 |        0.000 |           94.190
+    24 |        1.710 |           56.678
+    25 |        3.420 |           39.369
+    26 |        5.130 |           32.306
+    27 |        6.841 |           23.896
+    28 |        8.551 |           18.873
+    29 |       10.261 |           16.620
+    30 |       11.971 |           15.298
+    31 |       13.681 |           12.610
+    32 |       15.391 |           11.516
+    33 |       17.102 |           10.772
+    34 |       18.812 |            9.415
+    35 |       20.522 |            8.197
+    36 |       22.232 |            6.333
+    37 |       23.942 |            4.765
+    38 |       25.652 |            3.082
+    39 |       27.363 |            2.330
+
+This shows the continuum signal declines strongly outward 
+on both sides. To compare it to enclosed mass I need to
+account for the increasing area of rings \(I(r)\,2\pi r\,dr\).
+"""
+
+from scipy.integrate import cumulative_trapezoid # Cumulative trapezoidal integration to compute the enclosed light as a function of radius.
+
+light_profiles = [] # List to store the light profiles for both sides of the galaxy.
+
+for mask, label in [ # Labels for the two sides of the galaxy, based on their detector row positions relative to the galaxy center.
+    (side_1, "Side 1"),
+    (side_2, "Side 2"),
+]:
+    order = np.argsort(radii[mask]) # Repeated from earlier.
+
+    r = radii[mask][order]
+    intensity = good_light[mask][order]
+    mass = enclosed_mass[mask][order]
+    mass_error = mass_uncertainties[mask][order]
+
+    # Ring-area weighting; light remains in arbitrary units. Formula is \(L(r) = \int_0^r I(r')\,2\pi r'\,dr'\).
+    enclosed_light = cumulative_trapezoid(
+        2 * np.pi * r * intensity, r, initial=0
+    )
+
+    light_profiles.append( # Store the results for later plotting.
+        (label, r, enclosed_light, mass, mass_error)
+    )
+
+
+# Normalize the light-based model in the inner galaxy.
+comparison_results = []
+
+for label, r, light, mass, mass_error in light_profiles:
+    inner = (r >= 3) & (r <= 8) # Limit of the inner galaxy and outer.
+
+    weights = 1 / mass_error[inner]**2 # Weighting by the inverse square of the mass uncertainty.
+    scale = ( # Scale factor to match the light-based mass to the dynamical mass in the inner galaxy.
+        np.sum(weights * light[inner] * mass[inner])
+        / np.sum(weights * light[inner]**2)
+    )
+
+    light_based_mass = scale * light # Scale the light profile to match the dynamical mass (dynamical refers to how it was estimated, same mass as before).
+
+    print(f"\n{label}, outer radius {r[-1]:.2f} kpc")
+    print(f"Dynamical mass: {mass[-1]:.3e} solar masses")
+    print(
+        f"Constant mass-to-light model: "
+        f"{light_based_mass[-1]:.3e} solar masses"
+    )
+    print(
+        f"Dynamical / light-based mass: "
+        f"{mass[-1] / light_based_mass[-1]:.2f}"
+    )
+
+    comparison_results.append(
+        (label, r, mass, mass_error, light_based_mass)
+    )
+
+"""
+Output:
+Side 1, outer radius 25.65 kpc
+Dynamical mass: 4.897e+11 solar masses
+Constant mass-to-light model: 1.834e+11 solar masses
+Dynamical / light-based mass: 2.67
+
+Side 2, outer radius 27.36 kpc
+Dynamical mass: 4.178e+11 solar masses
+Constant mass-to-light model: 1.947e+11 solar masses
+Dynamical / light-based mass: 2.15
+"""
+
+# Plot the comparison of mass and light-based mass for both sides of the galaxy.
+for label, r, mass, mass_error, light_based_mass in comparison_results:
+    plt.figure()
+
+    plt.errorbar(
+        r, mass / 1e11,
+        yerr=mass_error / 1e11, # Error calculated from the propagated uncertainties in the mass estimates.
+        fmt="o", markersize=3, capsize=3,
+        label="Dynamical mass"
+    )
+    plt.plot(
+        r, light_based_mass / 1e11, "--",
+        label="Constant mass-to-light model"
+    )
+
+    plt.xlabel("Projected radius (kpc)")
+    plt.ylabel("Enclosed mass (10¹¹ solar masses)")
+    plt.title(f"UGC 9039 — {label}")
+    plt.legend()
+    plt.tight_layout()
+    plt.savefig(
+        f"galaxy_mass_light_{label.replace(' ', '_')}.png",
+        dpi=300
+    )
+    plt.show()
+
+"""
+On both sides of UGC 9039, the enclosed mass inferred 
+from orbital velocities exceeds the constant mass-to-light 
+model at large radii. The outer mass ratios are 2.67 and 2.15
+ respectively, indicating that mass is more extended than the
+ observed stellar light. This supports the presence of dark matter, 
+ subject to the model's assumptions about geometry, stellar
+ mass-to-light ratio, and gas contribution. That suggests 
+ additional matter contributing gravity without a corresponding 
+ amount of stellar light, thus showing dark matter exists.
 """
 
 # %%
