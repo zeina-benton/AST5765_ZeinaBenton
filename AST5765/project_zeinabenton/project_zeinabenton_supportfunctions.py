@@ -38,7 +38,7 @@ def splinterp(xnew, xold, yold):
     return spline(xnew)
 
 
-from scipy.signal import correlate, correlation_lags # Handles signal processing, built in scipy
+from scipy.signal import correlate # Handles signal processing, built in scipy
 import numpy as np
 
 def interp_xcorr(spectrum, reference, oversample=10, max_lag=None,
@@ -66,7 +66,7 @@ def interp_xcorr(spectrum, reference, oversample=10, max_lag=None,
     float
         The estimated shift of spectrum relative to reference in original pixels.   
 
-    Exmaple
+    Example
     -------
     >>> spectrum = np.array([0.0, 1.0, 0.0, 0.0])
     >>> reference = np.array([0.0, 0.0, 1.0, 0.0])
@@ -112,7 +112,7 @@ def interp_xcorr(spectrum, reference, oversample=10, max_lag=None,
 
     # Get the score and offset for each alignment, then convert the offsets to original pixels
     corr = correlate(spectrum_padded, reference_padded, mode="full", method="fft")
-    lag_steps = correlation_lags(spectrum_padded.size, reference_padded.size)
+    lag_steps = np.arange(1 - reference_padded.size, spectrum_padded.size)
     lags = lag_steps / oversample
 
     # Keep lags with overlapping data and apply the optional search limit
