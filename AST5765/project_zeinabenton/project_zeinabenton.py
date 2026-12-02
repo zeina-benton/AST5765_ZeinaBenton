@@ -1255,7 +1255,11 @@ on both sides. To compare it to enclosed mass I need to
 account for the increasing area of rings \(I(r)\,2\pi r\,dr\).
 """
 
-from scipy.integrate import cumulative_trapezoid # Cumulative trapezoidal integration to compute the enclosed light as a function of radius.
+ # Cumulative trapezoidal integration to compute the enclosed light as a function of radius.
+try:
+    from scipy.integrate import cumulative_trapezoid # EDIT: 12/2/26
+except ImportError:
+    from scipy.integrate import cumtrapz as cumulative_trapezoid
 
 light_profiles = [] # List to store the light profiles for both sides of the galaxy.
 
