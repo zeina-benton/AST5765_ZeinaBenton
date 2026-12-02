@@ -4763,9 +4763,19 @@ It has all been backed up to git, so I am going to run this with Stokes to check
 
 ssh ze493669@stokes.ist.ucf.edu and log in.
 
-mkdir hw8_zeinabenton
+mkdir project_zeinabenton
 cd AST5765_ZeinaBenton
 Git pull
+
+(Copying over what's needed to TEST the code works)
+
+cp -r AST5765_ZeinaBenton/AST5765/project_zeinabenton/galaxy project_zeinabenton/
+cp AST5765_ZeinaBenton/AST5765/project_zeinabenton/lines1.txt project_zeinabenton/
+cp AST5765_ZeinaBenton/AST5765/project_zeinabenton/project_zeinabenton.py project_zeinabenton/
+cp AST5765_ZeinaBenton/AST5765/project_zeinabenton/project_zeinabenton_supportfunctions.py project_zeinabenton/
+cp AST5765_ZeinaBenton/AST5765/project_zeinabenton/gaussian.py project_zeinabenton/
+
+
 cp AST5765_ZeinaBenton/AST5765/Homework/hw8_zeinabenton/hw8_zeinabenton.py hw8_zeinabenton
 cp AST5765_ZeinaBenton/AST5765/Homework/hw8_zeinabenton/hw8_zeinabenton_supportfunction.py hw8_zeinabenton
 cp -r AST5765_ZeinaBenton/AST5765/Homework/hw8_zeinabenton/hw6_data hw8_zeinabenton/
@@ -4775,8 +4785,8 @@ cp AST5765_ZeinaBenton/AST5765/Homework/hw8_zeinabenton/practicum5_zeinabenton_s
 cp AST5765_ZeinaBenton/AST5765/Homework/hw8_zeinabenton/hw7_synthetic_transit_lightcurve.csv hw8_zeinabenton
 
 	 to run: 
-cd hw8_zeinabenton
-python3 hw8_zeinabenton.py
+cd project_zeinabenton
+python3 project_zeinabenton.py
 Error about version, fix: export OPENBLAS_NUM_THREADS=1
 
 >>>Problem 1, paste practicum 5 work
