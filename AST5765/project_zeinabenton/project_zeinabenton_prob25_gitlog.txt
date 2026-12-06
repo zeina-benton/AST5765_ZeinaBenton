@@ -1,0 +1,1163 @@
+commit acfd99b1d6e28b5ba93a072554c0a0c6ff6bf28b
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Sat Dec 5 21:33:06 2026 -0500
+
+    final
+
+commit d8f88e6f0d7d17ace3dee4762448535f8daf0419
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Sat Dec 5 21:31:03 2026 -0500
+
+    final code work
+
+commit dfffe2f734d961980fef9007476f52cf89bed729
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Wed Dec 2 12:35:21 2026 -0500
+
+    Minor edits
+
+commit 9784cc1037923ae07b7a4796248313a91613004c
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Wed Dec 2 12:28:39 2026 -0500
+
+    fix
+
+commit 30bc5293c8c1df9044cc622e6b97e58ac968cdb1
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Wed Dec 2 12:23:34 2026 -0500
+
+    log
+
+commit 7b2c9cde5775fde98e8214d95006a6b55c491d45
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Wed Dec 2 12:23:15 2026 -0500
+
+    fix def
+
+commit f6b75b72e0ee2df5847656112ecc7c9fcde4b49c
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Tue Dec 1 16:45:08 2026 -0500
+
+    FINAL LOG
+
+commit 43ca906f0065f47a46d550dee7cec55af89c7fee
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Tue Dec 1 16:20:01 2026 -0500
+
+    Final project done.
+
+commit b76400df2585a80c309496c42fa4176184234807
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Tue Dec 1 16:18:55 2026 -0500
+
+    final / log
+
+commit 58bfc0dc098ac377bd382b5e9c5faa806d13287b
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Mon Nov 30 15:13:18 2026 -0500
+
+    LOG
+
+commit 4558259498e5293deadac01a89b2cb363aac666a
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Mon Nov 30 14:06:13 2026 -0500
+
+    FINAL
+
+commit c1e48bf1d621e0f37aaaddc0b9298b30a80a7570
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Mon Nov 30 14:05:33 2026 -0500
+
+    final
+
+commit 778938b9403910a7afd8a9fe8da738139c146a55
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Mon Nov 30 14:04:50 2026 -0500
+
+     final project
+
+commit 5c6abe6ccf0476c061380137275d15e7933bb6d4
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Mon Nov 30 14:03:59 2026 -0500
+
+    final
+
+commit 4636f374d83f8950ac3f5a3f1434b898ea238e6a
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Sun Nov 29 19:54:38 2026 -0500
+
+    final project
+
+commit 687d629e4d211e3f0d06e118c6f541175aa2ca5a
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Sun Nov 29 19:53:58 2026 -0500
+
+    log final
+
+commit 69ed432b217b350712916271610d88eaf56b6f93
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Tue Nov 24 16:07:42 2026 -0500
+
+    final
+
+commit c093ac1d11d43274fbb7041b760b63d0fcb8572e
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Tue Nov 24 16:07:14 2026 -0500
+
+    final
+
+commit ab113f3740a613c7457db5d83b140af3aeb2198b
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Mon Nov 23 14:18:21 2026 -0500
+
+    project
+
+commit d08f8372215ed5a14415b724006c29461e2ff4a5
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Mon Nov 23 13:57:12 2026 -0500
+
+    project
+
+commit 0a9ea7eb17cdab964ff36c834d7457128136d04b
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Mon Nov 23 13:51:18 2026 -0500
+
+    project
+
+commit c3557ce69d2a73ab34c2a8225c0a59bd591a2941
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Mon Nov 23 13:46:20 2026 -0500
+
+    Project
+
+commit f4a876d4dd7e1a2bcf66f2a2bc921bd22a7b954a
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Fri Nov 6 15:27:53 2026 -0500
+
+    minor hw10
+
+commit 5389944752cbe181f0e9efe0882f61b1b6f0ef5c
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Fri Nov 6 15:25:03 2026 -0500
+
+    log hw10
+
+commit 08fa3242792ee34ac30da76ba96da3c366b88d74
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Fri Nov 6 15:23:30 2026 -0500
+
+    minor
+
+commit 8fa62301e5ca13b8d356c1b13c85c46b83005208
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Fri Nov 6 14:02:10 2026 -0500
+
+    HW10
+
+commit 569e894ad98fb4319c172fede10228eada7d5717
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Fri Nov 6 14:01:17 2026 -0500
+
+    HW10
+
+commit f102d9e29c2e90cb73268cbae8d5fce44da3de2c
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Fri Nov 6 13:57:50 2026 -0500
+
+    hw10
+
+commit fc8d10bfa1679c5e0d9e7c8dddb0ad735dd40958
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Fri Nov 6 12:51:14 2026 -0500
+
+    ? minor
+
+commit 81fcd315323b73e50302ad868c195a7b5684399b
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Fri Nov 6 12:49:45 2026 -0500
+
+    hw10
+
+commit 68bdd712ab67d6a6ef206d015ef962caafe4df4c
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Thu Oct 29 12:55:22 2026 -0400
+
+    tar pra7
+
+commit dc5db7cd2bc2d46e79a8e2c60a4b36afa8fd1f12
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Thu Oct 29 12:54:01 2026 -0400
+
+    pra7
+
+commit 4b1d24049e26df75fd992d0848f1bf26afdf8a92
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Thu Oct 29 12:53:26 2026 -0400
+
+    prac7
+
+commit 7d66ceb4f157f33bfaf3517c64902140e96b3fab
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Thu Oct 29 12:41:20 2026 -0400
+
+    prac7
+
+commit b57b74e670ec76fc35f2285e2eb478569ee843f0
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Thu Oct 29 11:51:09 2026 -0400
+
+    pr7
+
+commit 8a8f76f349f5d38dcbb4377069dfff99991dbd7c
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Wed Oct 28 15:35:11 2026 -0400
+
+    log
+
+commit 563766a8c0885ba2c54697c818ee0c31e58b1031
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Mon Oct 26 16:08:12 2026 -0400
+
+    LOG
+
+commit f2989a457ef7d3d39a07a457d097cc5332e4e869
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Thu Oct 22 21:42:34 2026 -0400
+
+    hw9
+
+commit 304b6a682910eccaaee8652c8e8ffd3f88c7c14d
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Thu Oct 22 21:40:13 2026 -0400
+
+    ss git hw9
+
+commit 6ca5678cb799dca42224d9c603770aec9856cf1d
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Thu Oct 22 21:30:35 2026 -0400
+
+    hw9
+
+commit d1741d391b9b0b12bbc71ed32fcc20d3e0f0a15c
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Thu Oct 22 21:17:30 2026 -0400
+
+    minor
+
+commit bada29038af6822a628376e13a82fea3869a2715
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Thu Oct 22 21:09:08 2026 -0400
+
+    hw9
+
+commit d59420b3bf599c167c0805a39de2640b2fc76000
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Thu Oct 22 13:15:55 2026 -0400
+
+    log hw9
+
+commit 2f857a5b6368417a1cda0683094dadf56d42423e
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Thu Oct 22 13:15:10 2026 -0400
+
+    hw9
+
+commit 291bcfd352ce5cc44d5e4ad96a0615c9176e6f58
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Thu Oct 22 12:49:18 2026 -0400
+
+    hw9
+
+commit 7bb9553bc9f830dc892bf53f3f9259d938beeee1
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Thu Oct 22 12:45:41 2026 -0400
+
+    hw9
+
+commit b14248c468ac8d8e9087e0b174c1ca6a1500ea09
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Wed Oct 21 15:05:00 2026 -0400
+
+    hw9
+
+commit fd7668efe9fb4a17616837b53fe8e6e70d1756ac
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Wed Oct 21 13:58:26 2026 -0400
+
+    PRAC6
+
+commit 483b29cd49e9ba76aca802d018611315dea5c52f
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Wed Oct 21 13:43:26 2026 -0400
+
+    prac6
+
+commit 7ece5617231d717188aa87fe7a4d30333eb8f4d7
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Wed Oct 21 12:45:21 2026 -0400
+
+    minor
+
+commit ac058397580395c378b07b272263fe4933a9a211
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Wed Oct 21 12:44:00 2026 -0400
+
+    P6
+
+commit ad2074cf6335dac2991571e791c409459d76b891
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Wed Oct 21 12:40:17 2026 -0400
+
+    minor
+
+commit 7e6033dea7c9f0aa1d8a28f6283b3c230106b1d7
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Thu Oct 15 17:24:04 2026 -0400
+
+    minor
+
+commit 5b2d373337d618e8dd44b3a956930f57a35c49f5
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Thu Oct 15 17:17:42 2026 -0400
+
+    minor
+
+commit df4adf7bbf3f06e54333408fe03aef98cfe6b5f4
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Thu Oct 15 17:11:20 2026 -0400
+
+    log
+
+commit 1e1fbf0dc2e2b103065d0bfee883e94bc4e1f07d
+Merge: 3849657 a4b9724
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Thu Oct 15 17:09:27 2026 -0400
+
+    Merge branch 'main' of https://github.com/zeina-benton/AST5765_ZeinaBenton
+
+commit 384965776df4e0914d688f7a50edf2259181052a
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Thu Oct 15 17:09:25 2026 -0400
+
+    log
+
+commit a4b9724bbb3161445ad9b2efd4809108d5597eba
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Thu Oct 15 16:42:36 2026 -0400
+
+    hw8 code
+
+commit 3d0110c1d5b698bfcb69dee2b53f1b708f10ed96
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Wed Oct 14 16:13:49 2026 -0400
+
+    log
+
+commit a8278eda9f5f02c0f917809cb31ee06a263132df
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Wed Oct 14 14:12:15 2026 -0400
+
+    log hw8
+
+commit 1bf27d74c685de4c2f44e514981b98630361e6cb
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Wed Oct 14 14:10:41 2026 -0400
+
+    hw8
+
+commit 63af50391e5eb0e870df2b2b1236df28b86aca71
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Wed Oct 14 13:52:23 2026 -0400
+
+    hw8
+
+commit 893fbfd012c4a1dee130382df3acb0f516d6a494
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Wed Oct 14 13:48:33 2026 -0400
+
+    pra5
+
+commit f985af19f79d9dd8fb145c6ce790707b3377c0c8
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Wed Oct 14 13:45:41 2026 -0400
+
+    MINOR
+
+commit 58301434e37d156afc776da8d8477162d049b2e7
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Wed Oct 14 13:41:10 2026 -0400
+
+    tar prac5 file
+
+commit bc94adb3868c51b61ba18c70db21d3e58f6c8450
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Wed Oct 14 13:37:58 2026 -0400
+
+    log
+
+commit e666c71341e58fd407fa0b78ccaf80e8ff0df2ee
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Wed Oct 14 13:36:56 2026 -0400
+
+    prac 5
+
+commit f8fb389f8b3ed6a28a8e6c2596cebbd1952cd16f
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Wed Oct 14 13:33:15 2026 -0400
+
+    fix data 6
+
+commit 40821167341c849a69168f050156b594091a3151
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Wed Oct 14 13:26:56 2026 -0400
+
+    log
+
+commit 3e8328751a6456c6aa31f399df7cc50b47f1390a
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Wed Oct 14 13:25:03 2026 -0400
+
+    practicum5
+
+commit 1a302ea443b28557a34b33e343bc7f8ba114c6df
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Wed Oct 14 12:48:24 2026 -0400
+
+    prac 5
+
+commit 9bbd8bf7816c4acaf6e40bc975a72385973d7d40
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Wed Oct 14 12:41:36 2026 -0400
+
+    prac5
+
+commit 28335495db622dbd4422d9506af761651e0bf0ca
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Wed Oct 14 12:38:44 2026 -0400
+
+    minor
+
+commit 1ba130739396dc7c90c2862b7cb0e1eca948334e
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Wed Oct 14 12:36:36 2026 -0400
+
+    hw8, prac5
+
+commit 68bac0fbcb3e6b0682d63acaec8c82ac30ae67e0
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Wed Oct 14 12:14:34 2026 -0400
+
+    hw8
+
+commit d873ff50ba52aba5c531178261ed2e18d663d1d0
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Wed Oct 14 12:11:48 2026 -0400
+
+    prac5
+
+commit 2750259cb733fe6b0e05f4179d54593ac67d316f
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Mon Oct 12 16:18:19 2026 -0400
+
+    Class
+
+commit e5562aaad3e0369236f0f8f2174a17a64f029abd
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Thu Oct 8 20:50:56 2026 -0400
+
+    Cleanup
+
+commit 42c2b36df3b2026a8780417ec1aa0701902fae16
+Author: Zeina Benton <zeina-benton@github.com>
+Date:   Thu Oct 8 20:47:17 2026 -0400
+
+    tar hw7
+
+commit a50fa85b4cf009c6252e744265514bd1b9c99b82
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Thu Oct 8 20:44:58 2026 -0400
+
+    log
+
+commit 47c463b55a39fed03833bed0e0610fb2bcbb81dc
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Thu Oct 8 20:41:12 2026 -0400
+
+    HW 7 log
+
+commit 3e620a413844ce834ae3ff81a09b6cfa1a64ec3e
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Thu Oct 8 20:30:39 2026 -0400
+
+    log
+
+commit 66b687dff576d0ed693ddbdde004fd645156a2b1
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Thu Oct 8 20:28:40 2026 -0400
+
+    hw7 code
+
+commit f8fe44b6d897932872ec7a696ecc5a53c04af99e
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Thu Oct 8 19:47:19 2026 -0400
+
+    HW 7
+
+commit 66951f260b9fcd35612b36921bb86c315fa628e1
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Thu Oct 8 19:43:53 2026 -0400
+
+    hw7
+
+commit a9681ff8ed612cbdc357b7cc55db6fd201348abb
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Wed Oct 7 16:21:00 2026 -0400
+
+    log day
+
+commit 48df86f8d739d1079466307597021c87f794f09b
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Tue Oct 6 08:56:58 2026 -0400
+
+    hw7
+
+commit 8625b0666a3ad6aea44aba5d7d22dd79a70e5ccd
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Tue Oct 6 08:46:43 2026 -0400
+
+    hw7 start
+
+commit 0a11757e998b9fdf352edc18e9ec2175e260b9b9
+Author: Zeina Benton <zeina-benton@github.com>
+Date:   Mon Oct 5 13:30:12 2026 -0400
+
+    hw6 tar
+
+commit 30ee0d7dbd907fcf022a021dc37eb416d1139f13
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Mon Oct 5 13:29:08 2026 -0400
+
+    hw6
+
+commit 74bf64e767988d91a2ae7a2030015a5641e1e832
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Mon Oct 5 13:24:32 2026 -0400
+
+    hw6 tar
+
+commit c2b99f1847a2f74b3638b3991cfbeb6e168eec16
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Mon Oct 5 13:21:02 2026 -0400
+
+    chnages hw6/prac4
+
+commit de39f22ea697e68fd52808c1557e2d2c73798138
+Merge: 0a87300 3d258a8
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Mon Oct 5 13:12:44 2026 -0400
+
+    Merge branch 'main' of https://github.com/zeina-benton/AST5765_ZeinaBenton
+
+commit 3d258a859cf0e3de757972706f001fb5a12fc4be
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Mon Oct 5 13:12:35 2026 -0400
+
+    fix dir
+
+commit 0a87300721dbcc483d06bc50a58c2e6c9ca6fea9
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Mon Oct 5 13:12:13 2026 -0400
+
+    log
+    
+    lo
+
+commit 703f2e9b51adf0da91cbceaa09323c442731c8f4
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Mon Oct 5 13:00:38 2026 -0400
+
+    hw6 code
+
+commit 7aee1694ad3d7074a2f18b837d3e26180153082d
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Mon Oct 5 12:59:25 2026 -0400
+
+    hw6 code
+
+commit c5101b504e48a21a37dc03a8b9f95f1f132553d7
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Mon Oct 5 12:59:05 2026 -0400
+
+    log
+
+commit 04454933f1aaacbf0d18689855589b859d847c58
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Mon Oct 5 12:30:53 2026 -0400
+
+    hw6 py file
+
+commit 8ede651a2373bb3428fa855201a0be7ed3d62e22
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Fri Oct 2 18:15:44 2026 -0400
+
+    tar zip prac4
+
+commit 5c15306e7c2134f80424c4657b4b84ee3efc7151
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Fri Oct 2 18:13:17 2026 -0400
+
+    log
+
+commit d09bcb9bc026a087d198161e32872c611cd89aae
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Fri Oct 2 16:20:45 2026 -0400
+
+    prac 4
+
+commit 404d2d67207b8d03e4888ee7c087f0ccdcd1b5d2
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Fri Oct 2 16:19:44 2026 -0400
+
+    log
+
+commit 694c834a40ce8e3f6bd694dc15818e3dcd67f926
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Thu Oct 1 14:26:37 2026 -0400
+
+    prac4 code
+
+commit f23eba9867aa1b0b74c7777347177db94ee1566b
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Thu Oct 1 14:25:55 2026 -0400
+
+    LOG
+
+commit 184cd8bf4d4c3dbf749f054d29edcd40a6227003
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Thu Oct 1 13:57:58 2026 -0400
+
+    minor
+
+commit 310b9b0669ffa0cedfbd52e5cddb0cf5a81a106c
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Thu Oct 1 13:54:59 2026 -0400
+
+    pr4/hw6
+
+commit 5374d8aa315cc3fd5dfa4afd58739575e73e1eea
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Thu Oct 1 13:49:29 2026 -0400
+
+    practicum 4
+
+commit 28e70153ad2136d948aca7c8ec10764ab0acf9c6
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Wed Sep 30 16:15:25 2026 -0400
+
+    LOG
+
+commit b03e11acf9f594f9f8d9e722451e306c3db0f2d4
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Mon Sep 28 16:20:02 2026 -0400
+
+    log
+
+commit 4740e72415675120a36693d6cebea24b613c425f
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Sat Sep 26 19:11:23 2026 -0400
+
+    minor
+
+commit 1b20cef003488714f640a8c7d8319305201c4a9d
+Author: Zeina Benton <zeina-benton@github.com>
+Date:   Sat Sep 26 19:08:01 2026 -0400
+
+    hw5 tar
+
+commit e87f0e80baf4b4def60c3d0de2b2cc3c8f4c762f
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Sat Sep 26 18:57:45 2026 -0400
+
+    hw5
+
+commit 3f287907a69fa26f509ea78960cb7606e70fb186
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Fri Sep 25 15:59:30 2026 -0400
+
+    HW5 log
+
+commit 0d51a686979a849935ce7368ef1a82b453fe1480
+Merge: 502993d 2cb1f3c
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Fri Sep 25 15:24:37 2026 -0400
+
+    Merge branch 'main' of https://github.com/zeina-benton/AST5765_ZeinaBenton
+
+commit 502993d53a6aea7375d95e2bf737b5041a67323e
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Fri Sep 25 15:24:31 2026 -0400
+
+    hw5
+
+commit 2cb1f3c347dcc12158cfe37659df41f1b0244640
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Fri Sep 25 15:14:37 2026 -0400
+
+    hw5 code
+
+commit c447254d98aeb5c510ed87ac74a4a73cc49577ee
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Fri Sep 25 14:09:02 2026 -0400
+
+    MINOR log
+
+commit 4ba93f51758bd8fdf38ff49e62b2eecfe49f93c1
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Fri Sep 25 14:07:51 2026 -0400
+
+    hw5 log
+
+commit 412c5ee02f8831005f039ba1605fe60b4fd0cb73
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Fri Sep 25 14:07:33 2026 -0400
+
+    hw5 code contd
+
+commit 84ee1b59435d1fe1658470f8a82332e6be6c3cbb
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Fri Sep 25 13:28:17 2026 -0400
+
+    hw5 support func
+
+commit 14a62a5292fff0e81287b7bb7d3c9e61c27603a1
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Fri Sep 25 13:27:39 2026 -0400
+
+    hw5 code
+
+commit e69fbecdce09c15d71f25913be3ab6c4bfd3684d
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Fri Sep 25 13:10:22 2026 -0400
+
+    hw5
+
+commit 2f78a3e2a2a875d1643457cdc2cf77974e6cc04c
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Thu Sep 24 16:38:26 2026 -0400
+
+    minor
+
+commit a513ade1bcf3cd99d531e33c8666d39b2f26499f
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Thu Sep 24 16:33:19 2026 -0400
+
+    prac 3 - minor
+
+commit 1ef27546845f7a21b0d14128d34f45be5953b195
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Thu Sep 24 16:30:52 2026 -0400
+
+    practicum 3
+
+commit fd97e486ea333e87ada5a3cfb0332d0a12446746
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Wed Sep 23 16:18:53 2026 -0400
+
+    CLASS
+
+commit 89fa746afe5f114c83fdabd2c5f3e599bef7f305
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Wed Sep 23 14:52:25 2026 -0400
+
+    practicum 3
+
+commit 419f38269a829061055258810afe8bc23351ee57
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Wed Sep 23 14:47:18 2026 -0400
+
+    hw4
+
+commit b21e60bc8be5eeb359ed7301eabf140c730bf638
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Wed Sep 23 14:42:34 2026 -0400
+
+    Practicum3
+
+commit 157589d91fac6003415fdaa1f14ed127ff104360
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Mon Sep 21 16:20:37 2026 -0400
+
+    Class 9/21
+
+commit 81e93548ce022dd11b4af50a40480b83a0a93e34
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Mon Sep 21 14:34:30 2026 -0400
+
+    Last updates
+
+commit 4b8bd783f0e60eb3c842c220983ecf4c2660765c
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Fri Sep 18 16:31:54 2026 -0400
+
+    tarzip PR2
+
+commit b57efa21f39286c30b8562896ce0d6cf4c095ae9
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Fri Sep 18 16:27:59 2026 -0400
+
+    practicum2
+
+commit 331355959b4eaadcd308bfb18d9933a71567e3de
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Fri Sep 18 16:23:42 2026 -0400
+
+    class
+
+commit a34f569751aad203101f46ae30d810e117141c6c
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Thu Sep 17 16:50:45 2026 -0400
+
+    minor
+
+commit fe28e59b1c9156e6affce4baf8020cd79d9d8f01
+Author: Zeina Benton <zeina-benton@github.com>
+Date:   Thu Sep 17 16:47:05 2026 -0400
+
+    hw4 finished
+
+commit 849cb70705ae258e634f7eda82e3ee036097ffaa
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Thu Sep 17 16:42:24 2026 -0400
+
+    minor - log
+
+commit 31b810c8bfa0db94edef7b6992ae1932d1ec91dc
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Thu Sep 17 16:41:54 2026 -0400
+
+    HW4 LOG
+
+commit 488737b250d6b2abee6d934d26370bd484381c65
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Thu Sep 17 16:34:37 2026 -0400
+
+    SS hw4
+
+commit 48e677338f9942ce75fbb3f3595a65407eb890a2
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Thu Sep 17 16:24:36 2026 -0400
+
+    fix plots
+
+commit bdfdf57a1a832f798a6f048397ef81f04ec228a8
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Thu Sep 17 16:17:56 2026 -0400
+
+    hw4 q1,2,3
+
+commit 1a0c423b9ebc23eddf4d236134c1e11c7fa97579
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Thu Sep 17 11:23:16 2026 -0400
+
+    lOG HW4 UPDATE
+
+commit 9b6bfabca7685e12e39029c219f73c78585d3ee8
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Thu Sep 17 11:22:37 2026 -0400
+
+    hw4 q2
+
+commit 1b1988cb10eb4e663655121e56ec43833a5736a8
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Thu Sep 17 10:45:38 2026 -0400
+
+    hw4 created
+
+commit 304ec58d24348a9628213649b815ae68d440aa4e
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Wed Sep 16 16:23:13 2026 -0400
+
+    CLASS
+
+commit 7886d12c61991fc601f514427f758cff0736c394
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Mon Sep 14 16:18:18 2026 -0400
+
+    update log - class
+
+commit b644af625e3bb6a90617df0c88afc64d616a94a0
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Mon Sep 14 14:48:17 2026 -0400
+
+    Update- hw3 fix issue
+
+commit bfe39591d4759c5e953f6ae075bf47550bfabac7
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Mon Sep 14 14:45:39 2026 -0400
+
+    update
+
+commit db88e818b82f93fae1fd99f5f7a3801689eb1e2c
+Author: Zeina Benton <zeina-benton@github.com>
+Date:   Mon Sep 14 12:41:54 2026 -0400
+
+    hw3 tar file
+
+commit e147c373bb64060ffca8d8e8cc7f0652b2ab7314
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Mon Sep 14 12:40:14 2026 -0400
+
+    hw3 minor
+
+commit f75fd6ce03a603c0dae73526db21d126bb9d8d6d
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Mon Sep 14 12:36:24 2026 -0400
+
+    hw3
+
+commit 303b4c713ada889ee85a9b745105623843ab4079
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Mon Sep 14 12:25:51 2026 -0400
+
+    Update hw3 ss
+
+commit 2806e442b258b8d37625a126f2e50edf6f2a5524
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Mon Sep 14 12:10:19 2026 -0400
+
+    hw3 update
+
+commit bd9c361c5dc9714dfd59beb68f4264f8f1ec031c
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Mon Sep 14 12:07:44 2026 -0400
+
+    hw3 update
+
+commit 821a03112e441fdfe433126679a3de66865c1f32
+Merge: 2dd1a90 00b4e91
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Mon Sep 14 10:25:39 2026 -0400
+
+    Merge branch 'main' of https://github.com/zeina-benton/AST5765_ZeinaBenton
+
+commit 2dd1a90a727b4306e9f34964ac8eb76cef540524
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Mon Sep 14 10:25:33 2026 -0400
+
+    Update hw3 log
+
+commit 00b4e91dad6482cc75042a03bf1027826dbd99b2
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Mon Sep 14 10:21:06 2026 -0400
+
+    hw3 update code
+
+commit 28915ee8e384240badf7adbfbaad1c1a6d4bbcb6
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Mon Sep 14 10:22:20 2026 -0400
+
+    Update hw3
+
+commit 6b21953c9c74c70c6ff89d49bff7dca3df15ab6b
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Sun Sep 13 14:59:21 2026 -0400
+
+    minor - log
+
+commit be8d874f278431e349ca9e60f7804f012d909846
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Sun Sep 13 14:58:16 2026 -0400
+
+    HW3- uploaded ss
+
+commit 08e14407a77687d90415472299b4f4c83c933aba
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Sun Sep 13 14:53:38 2026 -0400
+
+    HW3 q 2 work
+
+commit d7c088bae38c03fb17628cd1e713ecbf77d4d911
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Sun Sep 13 14:39:16 2026 -0400
+
+    hw3 support file
+
+commit c6b0c97fb196b24cf2f71249ee08e20409c8e01e
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Sun Sep 13 14:17:22 2026 -0400
+
+    Update
+
+commit 71b0651d51617ff3977e30b9102aa9a7bf6ba094
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Sun Sep 13 13:58:02 2026 -0400
+
+    Update
+    
+    HW3
+
+commit c113654ac011d01eae4f06cad6c64a2fa79fb210
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Fri Sep 11 20:22:48 2026 -0400
+
+    minor
+
+commit 77df16568f8116eb597da14964b95434a8ed3c08
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Fri Sep 11 20:22:34 2026 -0400
+
+    Practicum 1 update
+
+commit 6e62384bf5ecd8a9ad9f6bf876e2ae41f3500311
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Fri Sep 11 16:24:39 2026 -0400
+
+    Updated log
+
+commit 01036f2f4826a314b0fd72e2a2b9c1e9a4951511
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Fri Sep 11 16:19:18 2026 -0400
+
+    Update- class
+
+commit ab12d6c489a4ff9bf695f3a7823ba7e9cd4b8c8f
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Wed Sep 9 16:21:14 2026 -0400
+
+    Log
+
+commit 7660e537af37c72c5cca68704af5a04d91d173f7
+Author: Zeina Benton <zeina-benton@github.com>
+Date:   Sat Sep 5 16:41:36 2026 -0400
+
+    Fix HW2 handin archive
+
+commit 4930ca9b958713013fe995f43ab1383672ad3032
+Author: Zeina Benton <zeina-benton@github.com>
+Date:   Sat Sep 5 16:34:28 2026 -0400
+
+    Fix HW2 handin archive
+
+commit b3dec399b188aa1d6ed960dbf61c7d6a4d9063e9
+Author: Zeina Benton <zeina-benton@github.com>
+Date:   Sat Sep 5 16:20:36 2026 -0400
+
+    Add HW2 handin
+
+commit bbe798f93d8eafafc5e35da5c9fd1f489496428a
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Sat Sep 5 16:08:10 2026 -0400
+
+    Test
+
+commit cfecc6b9520c82da7b40046fd58a3e8d4122402d
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Sat Sep 5 16:03:18 2026 -0400
+
+    Update- major
+
+commit a7c108906909f477b7d3ce06e88a1a7998f16a71
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Sat Sep 5 16:01:48 2026 -0400
+
+    Update - major
+    
+    Finishing hw2
+
+commit 0ae3c53d900949983257ac252dab79a6e3792e4c
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Sat Sep 5 15:45:12 2026 -0400
+
+    Screenshot upload
+    
+    HW2
+
+commit 77b08b3b024355fca26258b60056a2bb136e7cbd
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Sat Sep 5 15:42:42 2026 -0400
+
+    Update - homework
+    
+    Minor
+
+commit 3f3f8fd9a5e7907b5ad5ad70fd330ab92a3e375f
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Fri Sep 4 15:19:20 2026 -0400
+
+    Update- minor
+
+commit dfaf09eddd8e7b6d4709faad3bfcc8b8945e137b
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Fri Sep 4 15:04:31 2026 -0400
+
+    Update
+    
+    Fixing homework structure.
+
+commit 369ec27b8e617b7c13d90f48f28b23ab5475d938
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Fri Sep 4 14:41:07 2026 -0400
+
+    Update- in class
+    
+    Minor update
+
+commit c864c382df9070b294e5fc089c7de00fb7c6c15b
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Fri Sep 4 14:31:01 2026 -0400
+
+    Update
+    
+    Hw2 update.
+
+commit 6bd1d8e1216c3c820a3b8a0bf00fde9063191f39
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Thu Sep 3 16:34:11 2026 -0400
+
+    Minor update- small fix
+
+commit adf6f5ba2dd6f16bb01508a06a5d23bac7509fef
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Thu Sep 3 16:27:59 2026 -0400
+
+    Update - Started hw2
+    
+    Had to move things around for github. Started in Jupyter.
+
+commit b27823d00579b81a842544f01bc9a8671cf9a5df
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Thu Sep 3 15:37:06 2026 -0400
+
+    Update
+    
+    Starting hw2.
+
+commit c53c9f82f08ab988c0b6d787c405e1c9ebf8cc0b
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Wed Sep 2 16:16:43 2026 -0400
+
+    Update
+    
+    End of 9/2/26 class.
+
+commit 5aea59877f8d206d3d6d5f4db73480b007904717
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Mon Aug 31 16:21:17 2026 -0400
+
+    Update
+    
+    Post lecture
+
+commit 10b3456790a4d346908db33b559573d68067f578
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Mon Aug 31 09:43:50 2026 -0400
+
+    Update
+    
+    Finished HW 1 and submitted.
+
+commit 65864dcfeb61ae57610c7c3bcde5fc23830280b4
+Author: zeina-benton <zeina.benton@ucf.edu>
+Date:   Sun Aug 30 20:21:47 2026 -0400
+
+    Add AST5765 folder to main repository
